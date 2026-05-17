@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/book/v1")
+
+
 public class BookController {
 
     private final BookService bookService;
@@ -21,8 +23,9 @@ public class BookController {
     }
 
     @PostMapping("/addBook")
-    public ResponseEntity addBook(@RequestBody Book book){
-        bookService.addBook
+    public ResponseEntity<Book> addBook(@RequestBody Book book){
+        Book savedBook=bookService.addBook(book);
+        return ResponseEntity.ok(savedBook);
     }
 
 }

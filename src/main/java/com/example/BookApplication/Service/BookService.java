@@ -2,10 +2,15 @@ package com.example.BookApplication.Service;
 
 
 import com.example.BookApplication.Entities.Book;
+import com.example.BookApplication.Repository.BookRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Service
 public class BookService {
-
-    public void addBook(Book book)
+    @Autowired
+    BookRepository bookRepository;
+    public Book addBook(Book book){
+       return bookRepository.save(book);
+    }
 }
