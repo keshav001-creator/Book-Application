@@ -38,4 +38,12 @@ public class BookController {
         Book updateBook=bookService.updateBook(book);
         return ResponseEntity.ok(updateBook);
     }
+
+    @DeleteMapping("/DeleteBook/{id}")
+    public ResponseEntity<Book> deleteBook(@PathVariable("id") Integer id){
+        bookService.deleteBook(id);
+        return ResponseEntity.ok().build();
+    }
+
+
 }
