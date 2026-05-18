@@ -33,4 +33,9 @@ public class BookController {
         return ResponseEntity.ok(bookname);
     }
 
+    @PutMapping("/updateBook")
+    public ResponseEntity<Book> updateBook(@RequestBody Book book){
+        Book updateBook=bookService.updateBook(book);
+        return ResponseEntity.ok(updateBook);
+    }
 }

@@ -17,4 +17,8 @@ public class BookService {
     public Book getBookByName(String Name){
         return bookRepository.findBookByTitle(Name);
     }
+
+    public Book updateBook(Book book){
+        return bookRepository.save(book);
+    }
 }
